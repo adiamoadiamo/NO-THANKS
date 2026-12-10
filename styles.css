@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Helvetica Rounded Bold";
-  src: local("Helvetica Rounded Bold"), local("Helvetica Rounded"), local("Arial Rounded MT Bold");
+  font-family: "HelveticaRounded-Bold";
+  src: local("HelveticaRounded-Bold"), local("Helvetica Rounded Bold"), local("Helvetica Rounded"), local("Arial Rounded MT Bold");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -15,7 +15,7 @@
   --subhead: calc(var(--headline) * .5);
   --body-copy: calc(var(--subhead) * .5);
   --quote: calc(var(--headline) * .75);
-  --rounded: "Helvetica Rounded Bold", "Helvetica Rounded", "Arial Rounded MT Bold", Helvetica, Arial, sans-serif;
+  --rounded: "HelveticaRounded-Bold", "Helvetica Rounded Bold", "Helvetica Rounded", "Arial Rounded MT Bold", Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -53,30 +53,41 @@ a:hover { text-decoration: underline; text-underline-offset: .15em; }
 }
 .peacetime-logo span + span { font-size: .52em; letter-spacing: .005em; margin-top: .45em; }
 
-.hero { width: 100%; background: #e2dfd6; }
-.hero-image {
-  display: block;
-  width: 100%;
-  height: min(74vw, 78svh);
-  min-height: 420px;
-  object-fit: cover;
-  object-position: center 55%;
+.page-intro {
+  min-height: min(620px, 74svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 70px var(--gutter) 82px;
+  text-align: center;
+  background: #fff;
 }
-.hero-caption { padding: clamp(24px, 4vw, 58px) var(--gutter) clamp(36px, 6vw, 84px); background: #fff; }
-.hero-caption h1 {
+.page-intro h1 {
   margin: 0;
   font-size: var(--headline);
   line-height: .9;
   letter-spacing: -.075em;
 }
-.hero-subhead {
-  margin: .38em 0 0;
+.intro-statement {
+  max-width: 760px;
+  margin: .7em auto 0;
   font-size: var(--subhead);
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -.055em;
 }
+.intro-location { margin: 2.2em 0 0; font-size: var(--body-copy); letter-spacing: -.02em; }
+.hero { width: 100%; background: #e2dfd6; }
+.hero-image {
+  display: block;
+  width: 100%;
+  height: min(76vw, 82svh);
+  min-height: 460px;
+  object-fit: cover;
+  object-position: center 55%;
+}
 
-.story { padding: clamp(76px, 12vw, 170px) var(--gutter) clamp(80px, 12vw, 170px); background: #fff; }
+.story { padding: clamp(110px, 16vw, 220px) var(--gutter) clamp(80px, 12vw, 170px); background: #fff; }
 .story-heading { max-width: 1050px; }
 .eyebrow { margin: 0 0 1.6em; font-size: var(--body-copy); letter-spacing: -.025em; }
 .story-heading h2 {
@@ -96,6 +107,9 @@ a:hover { text-decoration: underline; text-underline-offset: .15em; }
 .origin-quote figcaption { margin-top: 1.1em; font-size: var(--body-copy); }
 .story-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vw, 72px); max-width: 1140px; margin-left: auto; }
 .story-copy p { margin: 0; font-size: var(--body-copy); line-height: 1.48; letter-spacing: -.025em; }
+.chapter-heading { max-width: 980px; margin: clamp(115px, 18vw, 250px) 0 clamp(48px, 8vw, 112px) auto; }
+.chapter-heading h3 { margin: 0; font-size: var(--subhead); line-height: 1.04; letter-spacing: -.055em; }
+.story-copy-later { margin-top: 0; }
 
 .closing { padding: clamp(32px, 6vw, 84px) var(--gutter) clamp(90px, 14vw, 190px); background: #fff; }
 .closing p { max-width: 12em; margin: 0; font-size: var(--headline); line-height: .96; letter-spacing: -.07em; }
@@ -114,9 +128,11 @@ a:hover { text-decoration: underline; text-underline-offset: .15em; }
 @media (max-width: 760px) {
   :root { --headline: clamp(52px, 12vw, 86px); }
   .site-header { min-height: 84px; }
+  .page-intro { min-height: min(520px, 68svh); padding-top: 70px; padding-bottom: 70px; }
   .hero-image { height: 68svh; min-height: 360px; object-position: 51% center; }
   .story-copy { grid-template-columns: 1fr; gap: 1.25em; }
   .origin-quote { margin-top: 78px; }
+  .chapter-heading { margin-top: 125px; }
   .site-footer { grid-template-columns: 1fr auto; align-items: start; }
   .site-footer > p { grid-column: 1 / -1; grid-row: 2; text-align: left; }
   .back-to-top { grid-column: 2; grid-row: 1; }
@@ -124,8 +140,8 @@ a:hover { text-decoration: underline; text-underline-offset: .15em; }
 
 @media (max-width: 480px) {
   :root { --headline: 13vw; }
+  .page-intro { min-height: min(450px, 64svh); }
   .hero-image { height: 62svh; min-height: 300px; }
-  .hero-caption { padding-top: 28px; }
   .story { padding-top: 74px; }
   .story-copy { gap: 1.1em; }
   .origin-quote { margin: 74px 0; }
