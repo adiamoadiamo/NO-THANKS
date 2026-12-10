@@ -4,16 +4,16 @@ An early site for NO THANKS: an alcohol-free brewer and culture project.
 
 ## Site
 
-This is a static site built with HTML, CSS, and a small amount of JavaScript. No build step or package installation is required.
+This is a static site built with HTML, CSS, and a small amount of JavaScript. Cloudflare Workers serves the static assets directly from this repository.
 
-- `index.html` — page content and original inline can illustrations
+- `index.html` — page content and original can illustrations
 - `styles.css` — responsive visual system
 - `script.js` — navigation and small interface details
-- `.github/workflows/pages.yml` — deploys the site to GitHub Pages when changes land on `main`
+- `wrangler.jsonc` — Cloudflare Workers static-assets configuration
 
 ## Hosting
 
-The repository includes a GitHub Actions workflow for GitHub Pages. In the repository’s **Settings → Pages**, select **GitHub Actions** as the build and deployment source if Pages has not been enabled yet. Subsequent pushes to `main` publish the site automatically. The workflow can also be run manually from the **Actions** tab.
+The `no-thanks` Cloudflare Worker is connected to this GitHub repository. Pushes to `main` trigger an automatic Cloudflare build and deployment. The initial public address is the Worker’s `workers.dev` URL; a custom domain can be connected once one is selected.
 
 ## Direction
 
